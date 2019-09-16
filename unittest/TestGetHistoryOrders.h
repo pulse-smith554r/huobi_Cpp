@@ -21,7 +21,6 @@
 #include "../src/Utils/JsonDocument.h"
 #include "../src/TimeService.h"
 
-
 using namespace Huobi;
 
 TEST(TestGetHistoryOrders, request) {
