@@ -29,7 +29,7 @@ TEST(TestSubscribePriceDepthEvent, request) {
     WebSocketApiImpl* impl = new WebSocketApiImpl();
     std::list<std::string> symbols;
     symbols.push_back("btcusdt");
-    auto request = impl->subscribePriceDepthEvent(symbols,[](const PriceDepthEvent&){}, nullptr);
+    auto request = impl->subscribePriceDepthEvent(symbols,DepthStep::step0,[](const PriceDepthEvent&){}, nullptr);
     MockWebsocketConnecttion* websocketConnection = new MockWebsocketConnecttion(request);
     request->connectionHandler(websocketConnection);
     std::string subscription = websocketConnection->pop();
@@ -58,7 +58,7 @@ TEST(TestSubscribePriceDepthEvent, Receive_Normal) {
     WebSocketApiImpl* impl = new WebSocketApiImpl();
     std::list<std::string> symbols;
     symbols.push_back("btcusdt");
-    auto request = (WebSocketRequestImpl<PriceDepthEvent>*)impl->subscribePriceDepthEvent(symbols,[](const PriceDepthEvent&){}, nullptr);
+    auto request = (WebSocketRequestImpl<PriceDepthEvent>*)impl->subscribePriceDepthEvent(symbols,DepthStep::step0,[](const PriceDepthEvent&){}, nullptr);
     JsonDocument doc;
     JsonWrapper json = doc.parseFromString(data.c_str());
     auto event = request->JsonParser(json);
